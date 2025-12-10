@@ -52,6 +52,19 @@ class AVLTree:
             current = current.left
         return current
 
+    def max_value_node(self, node):
+        """Find the node with the maximum key in the subtree rooted with given node."""
+        current = node
+        while current.right is not None:
+            current = current.right
+        return current
+
+    def get_sum(self, node):
+        """Calculate the sum of all keys in the subtree rooted with given node."""
+        if node is None:
+            return 0
+        return node.key + self.get_sum(node.left) + self.get_sum(node.right)
+
     def insert(self, root, key):
         """Insert a node with given key into AVL tree and return new root."""
         if not root:
